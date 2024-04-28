@@ -6,7 +6,7 @@ This talk presents L3, a small C/C++ library designed for high-speed, non-intrus
 
 Results from performance benchmarking of L3-logging, injected into a very simple sender / receiver IPC application, show that L3-logging APIs are of very low impact (less than 2%; _tbd_). We then show that, in comparison to the use of C++ `source_location{}` tracking, L3-logging enhanced with either of the LOC-encoding techniques has (a) near-zero impact on run-time performance, (b) consumes much lower space for the log-entries and, yet, (c) retaining most of the critical diagnostic data tracked by the C++ native `source_location{}` class approach.
 
-Comparison of performance overheads of LOC-encoding v/s C++ `source_location{}` tracking, when integrated under the L3-library, will be discussed.
+Comparison of performance overheads of LOC-encoding v/s C++ `source_location{}` tracking, when integrated under the L3-library, will be discussed. L3-LOC tooling is supported on Ubuntu Linux and on Mac/OSX, with gcc, g++ and clang compilers.
 
 **Keywords**: Diagnostics, Source-location tracking, Tooling, Event Monitoring, Event logging.
 
@@ -15,8 +15,5 @@ Comparison of performance overheads of LOC-encoding v/s C++ `source_location{}` 
 Aspirational goals for this work:
 
 * **Caveats**: Our tooling is working, but performance benchmarking work is still underway. At this time, I cannot predict the actual impact on performance and expect to have that part of the toolkit and results ready by the time of the talk (if selected).
-
-* L3-LOC tooling is supported on Ubuntu Linux and Mac/OSX, with gcc, g++ and clang compilers.
-
 
 ----
