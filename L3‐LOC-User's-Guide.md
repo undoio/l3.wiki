@@ -1,1 +1,1 @@
-# L3-LOC User's Guide
+# How to use the L3 and LOC packages in your application
