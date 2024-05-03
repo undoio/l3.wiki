@@ -84,8 +84,9 @@ There are plans to enhance these as follows:
 
 The interfaces for use in your programs and project Makefiles are:
 
-* `__LOC__` - Generates a unique 4-byte LOC-ID (code-location ID)
-* `LOC_FILE()`, `LOC_LINE()`, `LOC_FUNC()` - Interfaces to unpack the LOC-ID to its constituent parts
+* `__LOC__` - Generates a unique 4-byte LOC-ID (code-location ID). 
+  - Use it in a manner similar to `__FILE__` or `__LINE__` macros, except that typically you would store the generated LOC-ID in some structure, to record the code-location.
+* `LOC_FILE(loc_id)`, `LOC_LINE(loc_id)`, `LOC_FUNC(loc_id)` - Interfaces to unpack the LOC-ID to its constituent parts
 * `LineOfCode/loc/gen_loc_files.py` - Python script to generate required `loc.h` and `loc.c` files, defining the aboe-specified LOC-interfaces
 
 * `LineOfCode/include/loc.h` and `LineOfCode/src/loc.c` - Provide interfaces for LOC-ELF encoding, without the need for additional Python-generated files
