@@ -8,4 +8,12 @@ L3 is integrated with LOC to generate log-entries capturing the exact line-of-co
 
 Simple C-APIs are provided that can be used in user-applications. Python scripts are provided to generate required source / header files and to dump L3-log dumps.
 
+## Typical Use-cases
+
+There are several use-cases where L3 logging, either independently or enhanced with LOC-tracking, can be used. Some examples are:
+
+- Instrumentation of high-performance computing applications to track race conditions
+- Troubleshooting of concurrent programming systems with light-weight logging
+- Logging of resource allocation / acquisition events (e.g., memory allocation, lock acquistion and release etc.)
+
 # How to use the L3 and LOC packages in your application
