@@ -16,7 +16,7 @@ There are several use-cases where L3 logging, either independently or enhanced w
 - Troubleshooting of concurrent programming systems with light-weight logging
 - Logging of resource allocation / acquisition events (e.g., memory allocation, lock acquistion and release etc.)
 
-# How to use the L3 and LOC packages in your application
+# Interfaces
 
 Following is an evolving set of interfaces for these packages.
 
@@ -36,7 +36,12 @@ There are plans to enhance these as follows:
 
 ## LOC APIs
 
-The interfaces for use in your programs are:
+The interfaces for use in your programs and project Makefiles are:
 
 * `__LOC__` - Generates a unique 4-byte LOC-ID (code-location ID)
 * `LOC_FILE()`, `LOC_LINE()`, `LOC_FUNC()` - Interfaces to unpack the LOC-ID to its constituent parts
+* `LineOfCode/loc/gen_loc_files.py` - Python script to generate required `loc.h` and `loc.c` files, defining the aboe-specified LOC-interfaces
+
+* `LineOfCode/include/loc.h` and `LineOfCode/src/loc.c` - Provide interfaces for LOC-ELF encoding
+
+# How to use the L3 and LOC packages in your application
