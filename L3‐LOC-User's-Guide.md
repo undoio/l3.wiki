@@ -10,7 +10,7 @@ Simple C-APIs are provided that can be used in user-applications. Python scripts
 
 ## Sample Outputs
 
-A sample output from a unit-test for L3-logging, alone, in this repo is shown below.
+A sample output from a unit-test in this repo for L3-logging is shown below.
 
 ```
 ---- Run L3 unit-tests: ----
@@ -34,7 +34,9 @@ tid=103141 'Invalid buffer handle (addr=0xbeefabcd), lockrec=0x0'
 Unpacked nentries=4 log-entries.
 ```
 
-The workflow is similar when L3-LOC-logging is performed. The application has to be re-built with the `L3_ENABLED=1` environment variable, to generate the LOC-ID at compile-time, which gets logged as part of the L3-logging call.
+The workflow is similar when L3-LOC-logging is performed. 
+
+The application has to be re-built with the `L3_LOC_ENABLED={1,2}` environment variable, to generate the LOC-ID at compile-time, which gets logged as part of the L3-logging call. (Certain Makefile-build steps, discussed further below, have to be added to your project to include the LOC-specific files as part of the build.)
 
 Dumping the L3-log-file produces this output, where the LOC-ID is expanded to the source-location where the logging was performed:
 
