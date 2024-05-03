@@ -22,16 +22,34 @@ Generated slow log-entries to log-file: /tmp/l3.c-small-unit-test.dat
 Executing the unit-test binary, `./build/release/bin/unit/l3_dump.py-test`, generates two L3-log files.
 At run-time, very compact logging is performed, each log-entry consuming exactly 32-bytes. Currently, we support C-`printf()`-style messages, with 2 64-bit arguments.
 
-Dumping one of the files unpacks the message print, substituting the argument-values, to produce this output:
+Dumping one of the files unpacks the message logged, substituting the argument-values, to produce this output:
 
 ```
-python3 l3_dump.py --log-file /tmp/l3.c-small-unit-test.dat --binary ./build/release/bin/unit/l3_dump.py-test
+$ python3 l3_dump.py --log-file /tmp/l3.c-small-unit-test.dat --binary ./build/release/bin/unit/l3_dump.py-test
+
 tid=103141 'Simple-log-msg-Args(arg1=1, arg2=2)'
 tid=103141 'Simple-log-msg-Args(arg3=3, arg4=4)'
 tid=103141 'Potential memory overwrite (addr=0xdeadbabe, size=1024)'
 tid=103141 'Invalid buffer handle (addr=0xbeefabcd), lockrec=0x0'
 Unpacked nentries=4 log-entries.
 ```
+
+The workflow is similar when L3-LOC-logging is performed. The application has to be re-built with the `L3_ENABLED=1` environment variable, to generate the LOC-ID at compile-time, which gets logged as part of the L3-logging call.
+
+Dumping the L3-log-file produces this output, where the LOC-ID is expanded to the source-location where the logging was performed:
+
+```
+$ python3 l3_dump.py --log-file /tmp/l3.c-small-test.dat --binary ./build/release/bin/use-cases/single-file-C-program
+
+tid=103253 single-file-C-program/test-main.c:76  'Simple-log-msg-Args(arg1=1, arg2=2)'
+tid=103253 single-file-C-program/test-main.c:77  'Potential memory overwrite (addr=0xdeadbabe, size=1024)'
+tid=103253 single-file-C-program/test-main.c:78  'Invalid buffer handle (addr=0xbeefabcd), refcount=0'
+tid=103253 single-file-C-program/test-main.c:79  'Fast-logging msg1=10, addr=0xdeadbeef'
+tid=103253 single-file-C-program/test-main.c:80  'Fast-logging msg2=20, addr=0xbeefbabe'
+Unpacked nentries=5 log-entries.
+```
+
+The dumping utility, `l3_dump.py` unpacks the unique LOC-ID field to produce the source-code information, as seen above.
 
 ## Typical Use-cases
 
