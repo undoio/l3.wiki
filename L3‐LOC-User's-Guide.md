@@ -8,6 +8,31 @@ L3 is integrated with LOC to generate log-entries capturing the exact line-of-co
 
 Simple C-APIs are provided that can be used in user-applications. Python scripts are provided to generate required source / header files and to dump L3-log dumps.
 
+## Sample Outputs
+
+A sample output from a unit-test for L3-logging, alone, in this repo is shown below.
+
+```
+---- Run L3 unit-tests: ----
+./build/release/bin/unit/l3_dump.py-test
+Generated fast log-entries to log-file: /tmp/l3.c-fast-unit-test.dat
+Generated slow log-entries to log-file: /tmp/l3.c-small-unit-test.dat
+```
+
+Executing the unit-test binary, `./build/release/bin/unit/l3_dump.py-test`, generates two L3-log files.
+At run-time, very compact logging is performed, each log-entry consuming exactly 32-bytes. Currently, we support C-`printf()`-style messages, with 2 64-bit arguments.
+
+Dumping one of the files unpacks the message print, substituting the argument-values, to produce this output:
+
+```
+python3 l3_dump.py --log-file /tmp/l3.c-small-unit-test.dat --binary ./build/release/bin/unit/l3_dump.py-test
+tid=103141 'Simple-log-msg-Args(arg1=1, arg2=2)'
+tid=103141 'Simple-log-msg-Args(arg3=3, arg4=4)'
+tid=103141 'Potential memory overwrite (addr=0xdeadbabe, size=1024)'
+tid=103141 'Invalid buffer handle (addr=0xbeefabcd), lockrec=0x0'
+Unpacked nentries=4 log-entries.
+```
+
 ## Typical Use-cases
 
 There are several use-cases where L3 logging, either independently or enhanced with LOC-tracking, can be used. Some examples are:
@@ -42,6 +67,6 @@ The interfaces for use in your programs and project Makefiles are:
 * `LOC_FILE()`, `LOC_LINE()`, `LOC_FUNC()` - Interfaces to unpack the LOC-ID to its constituent parts
 * `LineOfCode/loc/gen_loc_files.py` - Python script to generate required `loc.h` and `loc.c` files, defining the aboe-specified LOC-interfaces
 
-* `LineOfCode/include/loc.h` and `LineOfCode/src/loc.c` - Provide interfaces for LOC-ELF encoding
+* `LineOfCode/include/loc.h` and `LineOfCode/src/loc.c` - Provide interfaces for LOC-ELF encoding, without the need for additional Python-generated files
 
 # How to use the L3 and LOC packages in your application
