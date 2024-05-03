@@ -17,3 +17,13 @@ There are several use-cases where L3 logging, either independently or enhanced w
 - Logging of resource allocation / acquisition events (e.g., memory allocation, lock acquistion and release etc.)
 
 # How to use the L3 and LOC packages in your application
+
+Following is an evolving set of interfaces for these packages.
+
+## L3 APIs
+
+* `int l3_init(const char *path)`
+* `void l3_log_simple(const char *msg, const uint64_t arg1, const uint64_t arg2)`
+* `l3_log_fast(const char *msg, const uint64_t arg1, const uint64_t arg2)`
+
+## LOC APIs
