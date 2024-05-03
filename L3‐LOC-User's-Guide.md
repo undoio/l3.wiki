@@ -55,9 +55,10 @@ The dumping utility, `l3_dump.py` unpacks the unique LOC-ID field to produce the
 
 There are several use-cases where L3 logging, either independently or enhanced with LOC-tracking, can be used. Some examples are:
 
-- Instrumentation of high-performance computing applications to track race conditions
+- Instrumentation of high-performance computing applications to track & debug race conditions
 - Troubleshooting of concurrent programming systems with light-weight logging
 - Logging of resource allocation / acquisition events (e.g., memory allocation, lock acquistion and release etc.)
+- Timing metrics, e.g., of RPCs, inter-process communication, round-trip of client/server communication etc.
 
 # Interfaces
 
