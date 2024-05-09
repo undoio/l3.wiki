@@ -7,7 +7,7 @@ This talk presents L3, a small C/C++ library designed for high-speed, non-intrus
 Results from performance benchmarking of L3-logging show significant performance gains compared to stdout (printf,cout) and spdlog. A simple message was measured at just 9ns with L3-LOC, compared to [90]ns for spdlog and [180]ns for cout. In addition L3 takes no mutex or other synchronization primitive, meaning far less intrusive and better for debugging race conditions.
 
 
-, injected into a very simple sender / receiver IPC application, show that L3-logging APIs are of very low impact (less than 2%; _tbd_). We then show that, in comparison to the use of C++ `source_location{}` tracking, L3-logging enhanced with either of the LOC-encoding techniques has (a) near-zero impact on run-time performance, (b) consumes much lower space for the log-entries and, yet, (c) retaining most of the critical diagnostic data tracked by the C++ native `source_location{}` class approach.
+L3 logging injected into a very simple sender / receiver IPC application, show that L3-logging APIs are of very low impact (less than 2%; _tbd_). We then show that, in comparison to the use of C++ `source_location{}` tracking, L3-logging enhanced with either of the LOC-encoding techniques has (a) near-zero impact on run-time performance, (b) consumes much lower space for the log-entries and, yet, (c) retaining most of the critical diagnostic data tracked by the C++ native `source_location{}` class approach.
 
 Comparison of performance overheads of LOC-encoding v/s C++ `source_location{}` tracking, when integrated under the L3-library, will be discussed. L3-LOC tooling is supported on Ubuntu Linux and on Mac/OSX, with gcc, g++ and clang compilers.
 
