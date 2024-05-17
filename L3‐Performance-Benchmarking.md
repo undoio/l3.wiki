@@ -48,3 +48,21 @@ A typical measurement would be to run 5-concurrent clients, sending 1 Million me
 Single-client measurements can be run as follows:
 
 `$ ./test.sh run-all-client-server-perf-tests $((1000 * 1000)) 1`
+
+## Sample execution steps
+
+A typical execution would be something like the following:
+
+Execute the workload:
+
+```
+./test.sh run-all-client-server-perf-tests $((1000 * 1000)) > /tmp/perf-test.1Mil-rows.5ct.1.out  2>&1
+```
+
+Post-process the outputs looking for aggregated throughput metrics:
+
+```
+egrep -B1 -E 'Start Server|, num_ops=' /tmp/perf-test.1Mil-rows.5ct.1.out
+```
+
+There are many other metrics gathered while the micro-benchmarks are running, but the above aggregated throughput metric is a good starting point for comparing logging overheads across different configurations.
