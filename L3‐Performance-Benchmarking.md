@@ -21,6 +21,20 @@ To build client-server performance test programs and run performance test(s)
  make clean && CC=gcc LD=g++ L3_LOC_ENABLED=2     make client-server-perf-test  # L3+LOC-ELF logging
 ```
 
+To manually run the pair of client/server programs, do:
+
+* Build the programs:
+
+```
+make clean && CC=gcc LD=g++ L3_ENABLED=0 make client-server-perf-test
+```
+
+* Start the server: `./build/release/bin/use-cases/svmsg_file_server`
+
+* Run one or more instances of the client program: `./build/release/bin/use-cases/svmsg_file_client`
+
+These steps are packaged in test-methods in the `test.sh` script, which can be used as described below.
+
 ### test.sh
 
 This driver script supports different test-methods to build-and-run the client/server performance benchmark with different logging modes.
