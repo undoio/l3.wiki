@@ -1,16 +1,16 @@
-## L3-LOC: Lightweight Logging Library integrated with C++20 source_location{} class v/s low-footprint Line-Of-Code [LOC] encoding techniques.
+## L3-LOC: Lightweight Logging Library - very fast, lock-free logging with compact line-of-code for debugging race conditions in production.
 
 **Abstract:**
 
-We present L3: a small C library designed for high-speed, non-intrusive, printf-style logging. It is lock-free and even with multiple threads doing nothing but logging, each log take 30ns, with single threaded log as low as 2ns. This is significantly less intrusive even than spdlog which is a popular logging library with an in-memory ring-buffer mode which takes 140ns per log for single-threaded and 730ns multi-threaded.  Each log message includes the thread id, and the source-location. We argue that L3 is particularly useful for diagnosing race conditions which are not possible to reproduce at will.
+We present L3: a small C library designed for high-speed, non-intrusive, printf-style logging. It is lock-free and very fast, with a log message taking less than 2ns if single-threaded and no worse than 30ns even in heavily threaded and very verbose cases. This is much faster and less intrusive than buffered fprintf or in-memory ring-buffer logging with spdlog (both took about 80ns per log message in the single-threaded case, and 300ns per log message when multi-threaded). All benchmarks on Intel(R) Core(TM) i7-1365U on Ubuntu 22-04.
 
-The messages are stored in a mmap'd file which is then post-processed to make human readable. C++-20's `source_location{}` class is used if it is available, with a fall-back available for older C++ and C code.
+Each log message includes the thread id, and the source-location. C++-20's `source_location{}` class may be used if it is available. We also present an alternative line-of-code encoding that is both more compact (just 4 bytes of footprint for each source-location reference tracked) and works with older C++ code and C code.
 
-We also present two alternate, extremely compact, Line-Of-Code [LOC] encoding techniques, both requiring just 4 bytes of footprint for each source-location reference tracked.
+Unlike most other solutions, L3 is thread-safe without using a mutex or other synchronization primitive, meaning it is minimally intrusive and does not force any unwanted synchronization and so it is ideal for debugging race conditions. Messages are stored as raw pointers in a file-backed mmap, which is then post-processed to make human readable. This is both fast, and guarantees a fully flushed and consistent log even if the program crashes.
 
-Results from performance benchmarking of L3-logging show significant performance gains compared to stdout (printf,cout) and spdlog. Because L3 takes no mutex or other synchronization primitive, it is minimally intrusive and ideal for debugging race conditions.
+L3 logging injected into a simple sender / receiver IPC applications shows it is very low impact: less than 1% overhead even with extremely verbose logging.
 
-L3 logging injected into a simple sender / receiver IPC applications show that L3-logging APIs are of very low impact: less than 5% even with very chatty logging.
+We believe that L3 is particularly useful for diagnosing race conditions which are not possible to reproduce at will.
 
 L3-LOC tooling is supported on Ubuntu Linux and on Mac/OSX, with gcc, g++ and clang compilers.
 
