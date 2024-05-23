@@ -87,7 +87,20 @@ There are many other metrics gathered while the micro-benchmarks are running, bu
 
 ## Sample micro-benchmark results
 
-Here is a comparison of the performance metrics obtained through this exercise, run on a Linux-VM (on a Mac), with 5-clients, sending 1 Million messages each to a server. We compare the throughput metrics using the default `CLOCK_REALTIME` clock v/s the `CLOCK_PROCESS_CPUTIME_ID` clock.
+Here is a comparison of the performance metrics obtained through this exercise:
+
+- **Hardware**. : Run on a Ubuntu 22.04.4 LTS Linux-VM (on a Mac), 8 CPUs, 15 GB,  Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz 
+- **Worklod**.  : 5-clients, sending 1 Million messages each to a server
+- **Parameter** : The default `CLOCK_REALTIME` clock v/s the `CLOCK_PROCESS_CPUTIME_ID` clock
+- **Metric**    : We compare the throughput metric (num-ops/sec) processed on the server-side.
+
+------
+
+- Run all client-server performance workloads using the default clock-ID (CLOCK_REALTIME):
+
+```
+$ ./test.sh run-all-client-server-perf-tests --clock-default $((1000 * 1000)) > ~/tmp/run-all-perf.defaults.1Mil.5ct.out 2>&1
+```
 
 - Throughput metrics using the CLOCK_REALTIME clock:
 
@@ -99,6 +112,12 @@ For 5 clients, L3-logging (no LOC), num_ops=5000000 (5 Million) ops, Cumulative 
 For 5 clients, L3-fast logging (no LOC), num_ops=5000000 (5 Million) ops, Cumulative time=266615681 (~266.61 Million) ns, Avg. Elapsed real time=53 ns/msg, throughput=18753585 (~18.75 Million) ops/sec
 For 5 clients, L3-logging default LOC, num_ops=5000000 (5 Million) ops, Cumulative time=243770463 (~243.77 Million) ns, Avg. Elapsed real time=48 ns/msg, throughput=20511098 (~20.51 Million) ops/sec
 For 5 clients, L3-logging LOC-ELF, num_ops=5000000 (5 Million) ops, Cumulative time=276021671 (~276.02 Million) ns, Avg. Elapsed real time=55 ns/msg, throughput=18114519 (~18.11 Million) ops/sec
+```
+
+- Run all client-server performance workloads using the CLOCK_PROCESS_CPUTIME_ID clock test-configuration:
+
+```
+$ ./test.sh run-all-client-server-perf-tests --clock-process-cputime-id $((1000 * 1000)) > ~/tmp/run-all-perf.process-CPU-time.1Mil.5ct.out 2>&1
 ```
 
 - Throughput metrics using the CLOCK_PROCESS_CPUTIME_ID clock:
