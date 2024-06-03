@@ -131,3 +131,21 @@ For 5 clients, L3-fast logging (no LOC), num_ops=5000000 (5 Million) ops, Cumula
 For 5 clients, L3-logging default LOC, num_ops=5000000 (5 Million) ops, Cumulative time=1669255578 (~1.66 Billion) ns, Avg. Process-CPU time=333 ns/msg, throughput=2995347 (~2.99 Million) ops/sec
 For 5 clients, L3-logging LOC-ELF, num_ops=5000000 (5 Million) ops, Cumulative time=1864252472 (~1.86 Billion) ns, Avg. Process-CPU time=372 ns/msg, throughput=2682040 (~2.68 Million) ops/sec
 ```
+
+- Throughput metrics using the `CLOCK_REALTIME` on native Linux
+```
+    **** Performance comparison for NumClients=5, NumOps=5000000 (5 Million) ****
++-------------------------------+-------------------+----------+-------------------+----------+
+| Run-Type                      | Server throughput | Srv:Drop | Client throughput | Cli:Drop |
++-------------------------------+-------------------+----------+-------------------+----------+
+| Baseline - No logging         | ~499.13 K ops/sec |  0.00 %  | ~201.79 K ops/sec |  0.00 %  |
+| L3-logging (no LOC)           | ~499.53 K ops/sec |  0.08 %  | ~200.88 K ops/sec | -0.45 %  |
+| L3-fast logging (no LOC)      | ~481.35 K ops/sec | -3.56 %  | ~187.03 K ops/sec | -7.32 %  |
+| L3-fprintf() logging (no LOC) | ~481.41 K ops/sec | -3.55 %  | ~186.47 K ops/sec | -7.59 %  |
+| L3-write() logging (no LOC)   | ~331.74 K ops/sec | -33.54 % |  ~99.39 K ops/sec | -50.74 % |
+| L3-logging default LOC        | ~497.39 K ops/sec | -0.35 %  | ~199.09 K ops/sec | -1.34 %  |
+| L3-logging LOC-ELF            | ~496.46 K ops/sec | -0.53 %  | ~198.98 K ops/sec | -1.40 %  |
+| spdlog-logging                | ~436.88 K ops/sec | -12.47 % | ~155.58 K ops/sec | -22.90 % |
+| spdlog-backtrace-logging      | ~454.83 K ops/sec | -8.88 %  | ~168.04 K ops/sec | -16.73 % |
++-------------------------------+-------------------+----------+-------------------+----------+
+```
